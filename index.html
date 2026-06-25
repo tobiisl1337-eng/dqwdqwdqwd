@@ -1,0 +1,2455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bruno · Medicina Capilar Inmunointestinal</title>
+  <style>
+    /* ===== VARIABLES ===== */
+    :root {
+      --marino: #1B2A4D;
+      --verde: #2C8270;
+      --menta: #5FB3A6;
+      --menta-suave: #EAF6F3;
+      --borde: #CFE7E1;
+      --menta-clara: #DFF2EC;
+      --azul-atenuado: #5D6B84;
+      --fondo: #F7FBFA;
+      --blanco: #FFFFFF;
+      --sombra-suave: 0 8px 24px rgba(27, 42, 77, 0.06);
+      --rojo-apagado: #C2695B;
+    }
+
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--fondo);
+      color: var(--marino);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--borde);
+      transition: box-shadow 0.3s ease;
+    }
+    .header.scrolled {
+      box-shadow: 0 6px 20px rgba(27, 42, 77, 0.06);
+    }
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--marino);
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      text-decoration: none;
+    }
+    .logo .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--verde), var(--menta));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 2.2rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--marino);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--menta);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover {
+      color: var(--verde);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .btn-nav {
+      background: var(--verde);
+      color: var(--blanco);
+      font-weight: 600;
+      padding: 0.65rem 1.8rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px -6px rgba(44, 130, 112, 0.4);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+    .btn-nav:hover {
+      background: #1f6b5c;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -6px rgba(44, 130, 112, 0.5);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+    }
+    .hamburger span {
+      width: 24px;
+      height: 2px;
+      background: var(--marino);
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 2.5rem;
+      background:
+        radial-gradient(circle at 15% 30%, var(--menta-suave) 0%, transparent 40%),
+        radial-gradient(circle at 85% 70%, var(--menta-clara) 0%, transparent 45%),
+        var(--fondo);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--borde) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .hero-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero-texto {
+      grid-column: 1 / 8;
+    }
+    .hero-visual {
+      grid-column: 8 / 13;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      color: var(--verde);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 0.45rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--sombra-suave);
+    }
+    .badge svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--menta);
+      stroke-width: 2;
+      fill: none;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 5.8vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--marino);
+      margin-bottom: 1.3rem;
+      letter-spacing: -0.6px;
+    }
+    .resaltar {
+      color: var(--verde);
+      background: linear-gradient(120deg, var(--menta-clara) 0%, var(--menta-clara) 70%);
+      background-position: 0 78%;
+      background-repeat: no-repeat;
+      background-size: 100% 12px;
+      padding-bottom: 2px;
+    }
+    .hero-lead {
+      font-size: 1.15rem;
+      color: var(--azul-atenuado);
+      max-width: 520px;
+      margin-bottom: 2rem;
+      line-height: 1.65;
+    }
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 1.8rem;
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 12px 28px rgba(27, 42, 77, 0.05);
+      transition: box-shadow 0.3s ease;
+      width: fit-content;
+    }
+    .stat-card:hover {
+      box-shadow: 0 16px 36px rgba(27, 42, 77, 0.08);
+    }
+    .stat-icon {
+      width: 2.8rem;
+      height: 2.8rem;
+      background: var(--menta-suave);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--verde);
+      flex-shrink: 0;
+    }
+    .stat-text {
+      font-weight: 600;
+      color: var(--marino);
+      font-size: 0.95rem;
+    }
+    .stat-text span {
+      display: block;
+      font-weight: 400;
+      color: var(--azul-atenuado);
+      font-size: 0.8rem;
+      margin-top: 0.1rem;
+    }
+    .acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+    .btn-primario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--verde);
+      color: var(--blanco);
+      font-weight: 600;
+      padding: 0.95rem 2.2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 20px -8px rgba(44, 130, 112, 0.4);
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+    .btn-primario:hover {
+      background: #1f6b5c;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -6px rgba(44, 130, 112, 0.5);
+    }
+    .btn-secundario {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--verde);
+      font-weight: 600;
+      padding: 0.9rem 2rem;
+      border: 2px solid var(--borde);
+      border-radius: 3rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+    }
+    .btn-secundario:hover {
+      background: var(--menta-suave);
+      border-color: var(--menta);
+    }
+
+    /* folículo */
+    .logo-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .logo-circle img {
+      width: 150%;
+      height: auto;
+      object-fit: contain;
+      animation: floatLogo 5s ease-in-out infinite;
+    }
+
+    .follicle-composition {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ===== VIDEO + CONFIANZA ===== */
+    .video-section {
+      padding: 5rem 2rem;
+      background: var(--blanco);
+      position: relative;
+      overflow: hidden;
+    }
+    .video-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--borde) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    .video-container {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    .video-intro {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--marino);
+      margin-bottom: 2rem;
+      line-height: 1.5;
+    }
+    .video-intro strong {
+      color: var(--verde);
+      font-weight: 700;
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--menta-suave);
+      border-radius: 2rem;
+      overflow: hidden;
+      border: 2px solid var(--borde);
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 28px rgba(27, 42, 77, 0.05);
+    }
+    .video-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--menta-suave), var(--menta-clara));
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .video-placeholder:hover {
+      background: linear-gradient(135deg, var(--menta-clara), var(--menta-suave));
+    }
+    .play-icon {
+      width: 80px;
+      height: 80px;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(44, 130, 112, 0.4);
+      transition: transform 0.3s;
+    }
+    .play-icon:hover {
+      transform: scale(1.05);
+    }
+    .play-icon::after {
+      content: "";
+      display: block;
+      width: 0;
+      height: 0;
+      border-left: 24px solid white;
+      border-top: 14px solid transparent;
+      border-bottom: 14px solid transparent;
+      margin-left: 5px;
+    }
+    .video-cta-row {
+      margin-bottom: 3rem;
+    }
+    .subtitulo-vsl {
+      font-size: 1.15rem;
+      color: var(--azul-atenuado);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.65;
+    }
+    .microcopy {
+      font-size: 0.9rem;
+      color: var(--azul-atenuado);
+      margin-top: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .microcopy span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .microcopy span::before {
+      content: "•";
+      color: var(--menta);
+      font-weight: bold;
+    }
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 4rem auto 0;
+    }
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      background: var(--fondo);
+      padding: 1.8rem;
+      border-radius: 1.5rem;
+      border: 1px solid var(--borde);
+    }
+    .trust-icon {
+      width: 3rem;
+      height: 3rem;
+      background: var(--menta-suave);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--verde);
+    }
+    .trust-text {
+      font-weight: 500;
+      color: var(--marino);
+      line-height: 1.4;
+    }
+    .trust-text small {
+      display: block;
+      font-weight: 400;
+      color: var(--azul-atenuado);
+      font-size: 0.8rem;
+      margin-top: 0.2rem;
+    }
+
+    /* ===== RUEDA + PASOS ===== */
+    .rueda-section {
+      padding: 5rem 2rem;
+      background: var(--fondo);
+      position: relative;
+    }
+    .rueda-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .rueda-titulo {
+      font-size: clamp(2rem, 4.5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .rueda-subtitulo {
+      text-align: center;
+      color: var(--azul-atenuado);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+    .ciclo-visual {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .ciclo-paso {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      font-weight: 600;
+      color: var(--marino);
+      box-shadow: var(--sombra-suave);
+      min-width: 140px;
+      transition: all 0.3s;
+      position: relative;
+    }
+    .ciclo-paso.frustracion {
+      background: #FEF2F0;
+      border-color: #F5C6C0;
+    }
+    .ciclo-flecha {
+      font-size: 1.5rem;
+      color: var(--menta);
+      font-weight: 300;
+    }
+    .ciclo-descripcion {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--azul-atenuado);
+      margin-top: 0.3rem;
+    }
+    .no-culpa {
+      text-align: center;
+      font-weight: 600;
+      color: var(--verde);
+      font-size: 1.2rem;
+      margin: 2rem 0 4rem;
+    }
+    .transicion {
+      text-align: center;
+      margin: 4rem 0 3rem;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--marino);
+      position: relative;
+    }
+    .transicion::before {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--menta);
+      margin: 0 auto 1.5rem;
+      border-radius: 4px;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      counter-reset: paso;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      box-shadow: var(--sombra-suave);
+      transition: transform 0.2s;
+    }
+    .timeline-item:hover {
+      transform: translateX(4px);
+    }
+    .timeline-numero {
+      width: 3rem;
+      height: 3rem;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      counter-increment: paso;
+    }
+    .timeline-numero::before {
+      content: counter(paso);
+    }
+    .timeline-contenido h3 {
+      font-size: 1.25rem;
+      color: var(--marino);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-contenido p {
+      color: var(--azul-atenuado);
+      line-height: 1.6;
+    }
+    .gancho-final {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--verde);
+      margin-top: 3rem;
+    }
+
+    /* ===== METÁFORA ===== */
+    .metafora-section {
+      padding: 5rem 2rem;
+      background: var(--blanco);
+      position: relative;
+    }
+    .metafora-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .metafora-texto h2 {
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--marino);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .metafora-texto p {
+      font-size: 1.1rem;
+      color: var(--azul-atenuado);
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+    .frase-clave {
+      background: var(--menta-suave);
+      border-left: 4px solid var(--verde);
+      padding: 1.5rem;
+      border-radius: 0 1rem 1rem 0;
+      margin: 2rem 0;
+      font-weight: 600;
+      color: var(--marino);
+      font-size: 1.2rem;
+    }
+    .frase-clave strong {
+      color: var(--verde);
+    }
+    .cierre-metafora {
+      font-weight: 700;
+      color: var(--verde);
+      font-size: 1.3rem;
+      margin-top: 1rem;
+    }
+
+    /* Ilustración pared */
+    .ilustracion-pared {
+      width: 100%;
+      max-width: 450px;
+      aspect-ratio: 1/1;
+      position: relative;
+      margin: 0 auto;
+    }
+    .pared {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2a3a5c 0%, var(--marino) 100%);
+      border-radius: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(27, 42, 77, 0.2);
+    }
+    .pintura {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f5f7fa 0%, #e8ecf1 100%);
+      border-radius: 2rem;
+      opacity: 0.9;
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 70%, 15% 65%, 20% 40%, 10% 20%);
+      animation: pinturaDesprendida 6s ease-in-out infinite alternate;
+    }
+    .mancha {
+      position: absolute;
+      bottom: 15%;
+      left: 20%;
+      width: 35%;
+      height: 40%;
+      background: radial-gradient(ellipse at center, var(--menta) 0%, var(--verde) 70%);
+      border-radius: 60% 40% 50% 50% / 40% 50% 50% 60%;
+      opacity: 0.7;
+      animation: humedadLate 4s ease-in-out infinite;
+    }
+    .mancha-chica {
+      position: absolute;
+      top: 15%;
+      right: 25%;
+      width: 20%;
+      height: 25%;
+      background: radial-gradient(ellipse at center, var(--menta-clara) 0%, var(--menta) 80%);
+      border-radius: 50% 50% 40% 60% / 50% 40% 60% 50%;
+      opacity: 0.6;
+      animation: humedadLate 5s ease-in-out infinite 0.5s;
+    }
+    .grieta {
+      position: absolute;
+      top: 30%;
+      left: 35%;
+      width: 6px;
+      height: 40%;
+      background: var(--marino);
+      opacity: 0.6;
+      border-radius: 4px;
+      transform: rotate(10deg);
+    }
+    .grieta::after {
+      content: "";
+      position: absolute;
+      bottom: -10%;
+      left: -50%;
+      width: 12px;
+      height: 20px;
+      background: var(--menta);
+      opacity: 0.5;
+      border-radius: 50%;
+    }
+    @keyframes pinturaDesprendida {
+      0% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 70%, 15% 65%, 20% 40%, 10% 20%); }
+      100% { clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 68%, 18% 62%, 22% 38%, 12% 18%); }
+    }
+    @keyframes humedadLate {
+      0% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 0.7; }
+    }
+
+    /* ===== EVIDENCIA CIENTÍFICA ===== */
+    .evidencia-section {
+      padding: 5rem 2rem;
+      background: var(--fondo);
+      position: relative;
+    }
+    .evidencia-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .evidencia-titulo {
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .evidencia-intro {
+      text-align: center;
+      color: var(--azul-atenuado);
+      font-size: 1.15rem;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+    .evidencia-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .evidencia-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 1.8rem;
+      padding: 2rem;
+      box-shadow: var(--sombra-suave);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+    }
+    .evidencia-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(27, 42, 77, 0.1);
+    }
+    .evidencia-badge {
+      display: inline-block;
+      background: var(--menta-suave);
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .evidencia-card p {
+      color: var(--marino);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+      flex: 1;
+    }
+    .evidencia-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--menta);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .evidencia-link:hover {
+      color: var(--verde);
+    }
+    .evidencia-link::after {
+      content: "→";
+      transition: transform 0.2s;
+    }
+    .evidencia-link:hover::after {
+      transform: translateX(3px);
+    }
+
+    /* ===== MÉTODO ===== */
+    .metodo-section {
+      padding: 5rem 2rem;
+      background: var(--blanco);
+      position: relative;
+    }
+    .metodo-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--borde) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.15;
+      pointer-events: none;
+    }
+    .metodo-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .metodo-titulo {
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .metodo-intro {
+      text-align: center;
+      color: var(--azul-atenuado);
+      font-size: 1.15rem;
+      max-width: 750px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+    .metodo-frase {
+      background: var(--menta-suave);
+      border-left: 4px solid var(--verde);
+      padding: 1.5rem 2rem;
+      border-radius: 0 1.5rem 1.5rem 0;
+      margin: 0 auto 4rem;
+      max-width: 700px;
+      font-weight: 600;
+      color: var(--marino);
+      font-size: 1.15rem;
+      text-align: center;
+    }
+    .metodo-frase strong {
+      color: var(--verde);
+    }
+    .valoracion-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .valoracion-header h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--marino);
+      margin-bottom: 0.8rem;
+    }
+    .valoracion-header p {
+      color: var(--azul-atenuado);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+    .pasos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .paso-card {
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: 1.5rem;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      box-shadow: var(--sombra-suave);
+      transition: all 0.3s ease;
+    }
+    .paso-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(27, 42, 77, 0.08);
+    }
+    .paso-numero {
+      width: 3.5rem;
+      height: 3.5rem;
+      background: var(--verde);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      color: white;
+      font-weight: 700;
+      font-size: 1.3rem;
+    }
+    .paso-card h4 {
+      font-size: 1.2rem;
+      color: var(--marino);
+      margin-bottom: 0.8rem;
+    }
+    .paso-card p {
+      color: var(--azul-atenuado);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .pilares-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .pilares-header h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--marino);
+      margin-bottom: 0.5rem;
+    }
+    .pilares-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .pilar-card {
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: 1.8rem;
+      padding: 2rem;
+      box-shadow: var(--sombra-suave);
+      transition: all 0.3s ease;
+    }
+    .pilar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(27, 42, 77, 0.08);
+    }
+    .pilar-badge {
+      display: inline-block;
+      background: var(--verde);
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .pilar-card h4 {
+      font-size: 1.3rem;
+      color: var(--marino);
+      margin-bottom: 0.8rem;
+    }
+    .pilar-card p {
+      color: var(--azul-atenuado);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+    .metodo-cierre {
+      text-align: center;
+      background: var(--menta-suave);
+      padding: 2.5rem;
+      border-radius: 2rem;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    .metodo-cierre h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--marino);
+      margin-bottom: 1rem;
+    }
+    .metodo-cierre p {
+      color: var(--azul-atenuado);
+      line-height: 1.7;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    /* ===== SOBRE BRUNO ===== */
+    .sobre-section {
+      padding: 5rem 2rem;
+      background: var(--blanco);
+      position: relative;
+    }
+    .sobre-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--borde) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .sobre-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .sobre-texto h2 {
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--marino);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .sobre-resaltar {
+      color: var(--verde);
+      background: linear-gradient(120deg, var(--menta-clara) 0%, var(--menta-clara) 70%);
+      background-position: 0 78%;
+      background-repeat: no-repeat;
+      background-size: 100% 10px;
+      padding-bottom: 2px;
+    }
+    .sobre-texto p {
+      font-size: 1.1rem;
+      color: var(--azul-atenuado);
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+    .sobre-destacado {
+      font-weight: 600;
+      color: var(--marino);
+      font-size: 1.15rem;
+      border-left: 4px solid var(--menta);
+      padding-left: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .sobre-transparencia {
+      background: var(--menta-suave);
+      border: 1px solid var(--borde);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .sobre-transparencia h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--verde);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sobre-transparencia p {
+      color: var(--azul-atenuado);
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+    .sobre-transparencia strong {
+      color: var(--marino);
+    }
+    .sobre-imagenes {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .foto-principal {
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, var(--menta-suave), var(--menta-clara));
+      border-radius: 40% 60% 55% 45% / 45% 50% 50% 55%;
+      border: 3px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 40px rgba(27, 42, 77, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    .foto-principal span {
+      font-weight: 600;
+      color: var(--verde);
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      backdrop-filter: blur(4px);
+    }
+    .foto-antes-despues {
+      display: flex;
+      gap: 1rem;
+      width: 100%;
+      max-width: 340px;
+    }
+    .foto-mini {
+      flex: 1;
+      aspect-ratio: 1/1;
+      background: linear-gradient(135deg, #f5f7fa, #e8ecf1);
+      border-radius: 1.5rem;
+      border: 2px solid var(--borde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--sombra-suave);
+    }
+    .foto-mini span {
+      font-weight: 600;
+      color: var(--azul-atenuado);
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2rem;
+    }
+
+    /* ===== CASOS ===== */
+    .casos-section {
+      padding: 5rem 2rem;
+      background: var(--fondo);
+      position: relative;
+    }
+    .casos-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .casos-titulo {
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .casos-disclaimer {
+      text-align: center;
+      color: var(--azul-atenuado);
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 3rem;
+      line-height: 1.6;
+    }
+    .casos-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+    .caso-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 2rem;
+      padding: 2.5rem;
+      box-shadow: var(--sombra-suave);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .caso-info h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--marino);
+      margin-bottom: 1rem;
+    }
+    .caso-info p {
+      color: var(--azul-atenuado);
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+    .caso-badge {
+      display: inline-block;
+      background: var(--menta-suave);
+      color: var(--verde);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 1.2rem;
+      border-radius: 2rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .caso-imagenes {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    .caso-img {
+      background: var(--menta-suave);
+      border: 2px solid var(--borde);
+      border-radius: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      width: 100%;
+    }
+    .caso-img span {
+      font-weight: 600;
+      color: var(--verde);
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.4rem 1.2rem;
+      border-radius: 2rem;
+      position: absolute;
+    }
+    .caso-img.grande { aspect-ratio: 1029 / 493; }
+    .caso-img.pequena { aspect-ratio: 349 / 381; max-width: 60%; align-self: flex-end; }
+    .caso-img.mediana { aspect-ratio: 372 / 343; max-width: 70%; }
+    .caso-img.ancha { aspect-ratio: 927 / 453; }
+    .caso-img.unica { aspect-ratio: auto; height: auto; }
+    .caso-img.unica-1 { aspect-ratio: 1119 / 425; }
+    .caso-img.unica-2 { aspect-ratio: 754 / 458; }
+
+    /* ===== VALORACIÓN + TESTIMONIOS ===== */
+    .valoracion-section {
+      padding: 5rem 2rem;
+      background: var(--blanco);
+      position: relative;
+    }
+    .valoracion-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--borde) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .valoracion-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .valoracion-titulo {
+      font-size: clamp(2rem, 4.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .valoracion-descripcion {
+      text-align: center;
+      color: var(--azul-atenuado);
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+    .capturas-laura {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .captura-card {
+      width: 180px;
+      aspect-ratio: 9 / 16;
+      background: var(--menta-suave);
+      border-radius: 2rem;
+      border: 3px solid var(--borde);
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .captura-card::before {
+      content: "";
+      width: 60px;
+      height: 60px;
+      background: var(--verde);
+      border-radius: 50%;
+      margin-bottom: 0.8rem;
+      opacity: 0.8;
+    }
+    .captura-card span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--marino);
+      background: rgba(255, 255, 255, 0.85);
+      padding: 0.3rem 0.8rem;
+      border-radius: 1rem;
+    }
+    .valoracion-detalle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto 2.5rem;
+    }
+    .valoracion-box {
+      padding: 2rem;
+      border-radius: 1.8rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .valoracion-box h4 {
+      font-weight: 700;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .valoracion-box.es {
+      background: var(--menta-suave);
+      border: 1px solid var(--borde);
+      color: var(--marino);
+    }
+    .valoracion-box.no-es {
+      background: #FDF8F7;
+      border: 1px solid #F5E1DE;
+      color: var(--marino);
+    }
+    .valoracion-box.es h4 { color: var(--verde); }
+    .valoracion-box.no-es h4 { color: var(--rojo-apagado); }
+    .btn-centrado {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 4rem;
+    }
+    .testimonios-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .testimonios-header h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--marino);
+    }
+    .testimonios-grid {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 1rem;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .testimonio-item {
+      flex: 0 0 auto;
+      width: 200px;
+      aspect-ratio: 1320 / 2868;
+      background: var(--menta-suave);
+      border: 2px solid var(--borde);
+      border-radius: 1.5rem;
+      overflow: hidden;
+      scroll-snap-align: start;
+      box-shadow: var(--sombra-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .testimonio-item span {
+      font-weight: 600;
+      color: var(--verde);
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.3rem 0.8rem;
+      border-radius: 1rem;
+      transform: rotate(-90deg);
+    }
+
+    /* ===== CONFIANZA ===== */
+    .confianza-section {
+      padding: 5rem 2rem;
+      background: var(--fondo);
+      position: relative;
+    }
+    .confianza-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .confianza-titulo {
+      font-size: clamp(2rem, 4.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .confianza-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    .confianza-card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 1.8rem;
+      padding: 2rem;
+      box-shadow: var(--sombra-suave);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .confianza-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(27, 42, 77, 0.1);
+    }
+    .confianza-icon {
+      width: 3rem;
+      height: 3rem;
+      background: var(--menta-suave);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      color: var(--verde);
+    }
+    .confianza-card h4 {
+      font-size: 1.15rem;
+      color: var(--marino);
+      margin-bottom: 0.5rem;
+    }
+    .confianza-card p {
+      color: var(--azul-atenuado);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+    .confianza-subtitulo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin: 4rem 0 2rem;
+    }
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 4rem;
+    }
+    .beneficio-item {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 1.5rem;
+      padding: 2rem 1.8rem;
+      text-align: center;
+      box-shadow: var(--sombra-suave);
+      transition: all 0.3s ease;
+    }
+    .beneficio-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(27, 42, 77, 0.08);
+    }
+    .beneficio-icon {
+      width: 3.5rem;
+      height: 3.5rem;
+      background: var(--menta-suave);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      color: var(--verde);
+    }
+    .beneficio-item h4 {
+      font-size: 1.2rem;
+      color: var(--marino);
+      margin-bottom: 0.8rem;
+    }
+    .beneficio-item p {
+      color: var(--azul-atenuado);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-section {
+      padding: 5rem 2rem;
+      background: var(--blanco);
+      position: relative;
+    }
+    .faq-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--borde) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .faq-titulo {
+      font-size: clamp(2rem, 4.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--marino);
+      text-align: center;
+      margin-bottom: 3rem;
+      line-height: 1.2;
+    }
+    .faq-item {
+      background: var(--fondo);
+      border: 1px solid var(--borde);
+      border-radius: 1.5rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .faq-item:hover {
+      border-color: var(--menta);
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 1.5rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--marino);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: inherit;
+    }
+    .faq-question::-webkit-details-marker { display: none; }
+    .faq-question::marker { display: none; content: ""; }
+    .faq-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    details[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+    .faq-answer {
+      padding: 0 2rem 1.5rem;
+      color: var(--azul-atenuado);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* ===== CTA FINAL ===== */
+    .cta-final-section {
+      padding: 5rem 2rem;
+      background: radial-gradient(circle at 50% 50%, var(--menta-suave) 0%, transparent 70%), var(--fondo);
+      position: relative;
+      text-align: center;
+    }
+    .cta-final-container {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+    .cta-final-titulo {
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      color: var(--marino);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    .cta-final-copy {
+      font-size: 1.15rem;
+      color: var(--azul-atenuado);
+      max-width: 550px;
+      margin: 0 auto 2rem;
+      line-height: 1.65;
+    }
+    .cta-limite {
+      display: inline-block;
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      color: var(--verde);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.5rem 1.5rem;
+      border-radius: 2rem;
+      margin-top: 1.5rem;
+      box-shadow: var(--sombra-suave);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--marino);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 4rem 2rem 2rem;
+    }
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+    .footer-col h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 1rem;
+    }
+    .footer-col p,
+    .footer-col a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      display: block;
+    }
+    .footer-col a:hover { color: var(--menta); }
+    .footer-aviso {
+      max-width: 1200px;
+      margin: 3rem auto 0;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .header-container { padding: 0.9rem 1.5rem; }
+      .nav-links {
+        position: fixed; top: 0; right: -100%; height: 100vh; width: 280px;
+        background: var(--blanco); flex-direction: column; padding: 6rem 2rem 2rem;
+        gap: 2rem; box-shadow: -10px 0 30px rgba(0, 0, 0, 0.08);
+        transition: right 0.35s ease; z-index: 99;
+      }
+      .nav-links.active { right: 0; }
+      .hamburger { display: flex; z-index: 101; }
+      .btn-nav.desktop-only { display: none; }
+      .mobile-cta {
+        display: block; position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 110;
+        background: var(--verde); color: white; padding: 0.8rem 1.8rem; border-radius: 3rem;
+        box-shadow: 0 10px 20px rgba(44, 130, 112, 0.4); font-weight: 600; text-decoration: none;
+      }
+      .hero-container { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-texto, .hero-visual { grid-column: 1 / -1; text-align: center; }
+      .hero-visual { order: -1; }
+      .hero-lead { max-width: 100%; margin-left: auto; margin-right: auto; }
+      .stat-card { margin-left: auto; margin-right: auto; justify-content: center; }
+      .acciones { justify-content: center; }
+      .follicle-composition { max-width: 240px; }
+      .hero { padding: 5rem 1.5rem 2.5rem; }
+      .trust-bar { grid-template-columns: 1fr; gap: 1.5rem; }
+      .ciclo-visual { flex-direction: column; }
+      .ciclo-flecha { transform: rotate(90deg); }
+      .metafora-container { grid-template-columns: 1fr; }
+      .ilustracion-pared { max-width: 300px; }
+      .evidencia-grid { grid-template-columns: 1fr; }
+      .pasos-grid { grid-template-columns: 1fr; }
+      .pilares-grid { grid-template-columns: 1fr; }
+      .sobre-container { grid-template-columns: 1fr; }
+      .sobre-imagenes { order: -1; }
+      .foto-principal { max-width: 240px; }
+      .foto-antes-despues { max-width: 240px; }
+      .caso-card { grid-template-columns: 1fr; }
+      .caso-img.pequena, .caso-img.mediana { max-width: 80%; align-self: center; }
+      .valoracion-detalle { grid-template-columns: 1fr; }
+      .capturas-laura { gap: 1rem; }
+      .captura-card { width: 140px; }
+      .testimonio-item { width: 160px; }
+      .confianza-grid { grid-template-columns: 1fr; }
+      .beneficios-grid { grid-template-columns: 1fr; }
+      .footer-container { grid-template-columns: 1fr; text-align: center; }
+
+      /* testimonios centrados en mobile */
+      .testimonios-grid {
+        display: block;
+        text-align: center;
+        white-space: nowrap;
+        overflow-x: auto;
+        padding-bottom: 1rem;
+        scroll-snap-type: x mandatory;
+      }
+      .testimonios-grid img {
+        display: inline-block;
+        vertical-align: top;
+        scroll-snap-align: start;
+        /* mantiene el ancho definido en línea (20%) */
+      }
+    }
+
+    /* ===== EVIDENCIA MEJORADA (sobrescrituras) ===== */
+    .evidencia-section {
+      padding: 80px 20px;
+      background: #F7FBFA;
+      color: white;
+    }
+    .evidencia-titulo { font-size: 32px; }
+    .evidencia-intro { opacity: 0.7; margin-bottom: 40px; }
+    .evidencia-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .evidencia-card {
+      background: #EAF6F3;
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .evidencia-card:hover {
+      transform: translateY(-5px);
+      border-color: #4f9cff;
+    }
+    .evidencia-badge {
+      font-size: 12px;
+      padding: 4px 10px;
+      background: #EAF6F3;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .evidencia-link { margin-top: 15px; color: #4f9cff; }
+
+    /* MODAL */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      z-index: 9999;
+    }
+    .modal-content {
+      background: #fff;
+      color: #111;
+      width: 90%;
+      max-width: 600px;
+      margin: 8% auto;
+      padding: 25px;
+      border-radius: 12px;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+  BLOQUE 1 · HEADER
+  ============================================================ -->
+  <header class="header" id="header">
+    <div class="header-container">
+      <a href="#" class="logo">
+      </a>
+      <nav class="nav" id="nav">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#metodo">El Método</a></li>
+          <li><a href="#ciencia">La Ciencia</a></li>
+          <li><a href="#casos">Casos</a></li>
+          <li><a href="#confianza">Confianza</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#sobre-bruno">Sobre Bruno</a></li>
+        </ul>
+        <a href="#valoracion" class="btn-nav desktop-only">Valoración gratuita</a>
+      </nav>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <a href="#valoracion" class="mobile-cta">Valoración gratuita</a>
+
+  <!-- ============================================================
+  BLOQUE 2 · HERO
+  ============================================================ -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-texto">
+        <div class="badge">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Abordaje Inmuno‑Intestinal
+        </div>
+        <h1>
+          Tu alopecia se ve en el <span class="resaltar">pelo</span>, pero el problema es <span class="resaltar">inmunitario</span>.
+        </h1>
+        <p class="hero-lead">
+          La alopecia areata no empieza en el cabello. Es una enfermedad autoinmune: tu sistema inmune ataca el folículo por error. El 80% de tu sistema inmune está en el intestino, por eso nuestro abordaje sitúa el sistema digestivo como la llave para recuperar la tolerancia y frenar el ataque autoinmune.
+        </p>
+        <div class="acciones">
+          <a href="#contacto" class="btn-primario">Quiero recuperar mi pelo</a>
+          <a href="#enfoque" class="btn-secundario">Nuestro enfoque</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="follicle-composition">
+          <div class="logo-circle">
+            <img src="logo.png" alt="Folículo capilar">
+          </div>
+          <div class="dot-cluster">
+            <div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 3 · VIDEO + CONFIANZA
+  ============================================================ -->
+  <section class="video-section">
+    <div class="video-container">
+      <p class="video-intro">
+        Antes de nada, dame <strong>[🔲 RELLENAR: X] minutos</strong>. Te explico por qué la alopecia areata no se cura desde el cuero cabelludo y qué puedes hacer hoy.
+      </p>
+      <div class="video-wrapper">
+        <div class="video-placeholder" title="Reproducir vídeo">
+          <div class="play-icon"></div>
+        </div>
+      </div>
+      <div class="video-cta-row">
+        <a href="#valoracion" class="btn-secundario">Quiero mi Valoración Inicial gratuita</a>
+      </div>
+      <p class="subtitulo-vsl">
+        Sin corticoides, sin fármacos y sin tratamientos locales que solo tapan el síntoma. Un método inmunológico y nutricional que va a la raíz del problema, creado por un profesional de la salud que pasó durante años por lo mismo que tú.
+      </p>
+      <a href="#valoracion" class="btn-primario">Pide tu Valoración Inicial gratuita</a>
+      <div class="microcopy">
+        <span>Videollamada sin coste</span>
+        <span>Analizamos tu caso</span>
+        <span>Sin compromiso</span>
+      </div>
+      <div class="trust-bar">
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="trust-text">+130 casos acompañados <small>en los últimos años</small></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div class="trust-text">Metodo con alcance internacional<small> en mas de 130 paises</small></div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="trust-text">Respaldado por la última evidencia científica <small>sobre alopecia areata</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 5 · RUEDA + PASOS
+  ============================================================ -->
+  <section class="rueda-section">
+    <div class="rueda-container">
+      <h2 class="rueda-titulo">El ciclo que repites una y otra vez (y que nadie te ayuda a romper).</h2>
+      <p class="rueda-subtitulo">Una y otra vez atacas el síntoma, pero la causa sigue intacta.</p>
+      <div class="ciclo-visual">
+        <div class="ciclo-paso">Aparecen placas<div class="ciclo-descripcion">Primera señal</div></div>
+        <div class="ciclo-flecha">→</div>
+        <div class="ciclo-paso">Vas al dermatólogo<div class="ciclo-descripcion">Consulta inicial</div></div>
+        <div class="ciclo-flecha">→</div>
+        <div class="ciclo-paso">Cremas / corticoides<div class="ciclo-descripcion">Tratamiento tópico</div></div>
+        <div class="ciclo-flecha">→</div>
+        <div class="ciclo-paso">Ves algo de mejora<div class="ciclo-descripcion">Esperanza temporal</div></div>
+        <div class="ciclo-flecha">→</div>
+        <div class="ciclo-paso frustracion">Se vuelve a caer<div class="ciclo-descripcion">Frustración y gasto</div></div>
+      </div>
+      <p class="no-culpa">No es culpa tuya. Es que estás atacando el síntoma, no la causa.</p>
+      <div class="transicion">Del intestino al Folículo</div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-numero"></div><div class="timeline-contenido"><h3>Reequilibrando la microbiota intestinal</h3><p>Corregimos la disbiosis, reducimos el exceso de bacterias perjudiciales y favorecemos un entorno donde las bacterias beneficiosas puedan volver a prosperar.</p></div></div>
+        <div class="timeline-item"><div class="timeline-numero"></div><div class="timeline-contenido"><h3>Restaurando la barrera intestinal</h3><p>Reparamos la permeabilidad intestinal para evitar que toxinas, fragmentos bacterianos o alimentos mal digeridos atraviesen la barrera y activen constantemente al sistema inmune.</p></div></div>
+        <div class="timeline-item"><div class="timeline-numero"></div><div class="timeline-contenido"><h3>Reduciendo la inflamación crónica</h3><p>Al mejorar el entorno intestinal, disminuimos la inflamación sistémica que mantiene al cuerpo en un estado de defensa permanente y bloquea procesos de regeneración.</p></div></div>
+        <div class="timeline-item"><div class="timeline-numero"></div><div class="timeline-contenido"><h3>Calmando la activación inmune</h3><p>Bajamos el nivel de alerta del organismo para que el sistema inmune deje de reaccionar de forma exagerada ante estímulos que no deberían representar una amenaza.</p></div></div>
+        <div class="timeline-item"><div class="timeline-numero"></div><div class="timeline-contenido"><h3>Recuperando la tolerancia inmunológica</h3><p>Cuando el cuerpo deja de estar inflamado y en alerta, el sistema inmune puede volver a reentrenarse, es decir, diferenciar correctamente entre lo propio y lo extraño.</p></div></div>
+        <div class="timeline-item"><div class="timeline-numero"></div><div class="timeline-contenido"><h3>Frenando el ataque al folículo</h3><p>Al recuperar esa tolerancia, reducimos la respuesta autoinmune dirigida contra el folículo piloso, permitiendo que deje de ser percibido como una amenaza.</p></div></div>
+        <div class="timeline-item"><div class="timeline-numero"></div><div class="timeline-contenido"><h3>Obteniendo las condiciones para el recrecimiento</h3><p>Cuando el intestino, la inflamación y el sistema inmune vuelven a regularse, el folículo recupera el entorno más favorable para reactivarse y permitir que el cabello vuelva a crecer.</p></div></div>
+      </div>
+      <p class="gancho-final">¿Cómo conseguimos esto en tu organismo?</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 6 · POR QUÉ NADA TE HA FUNCIONADO
+  ============================================================ -->
+  <section class="metafora-section">
+    <div class="metafora-container">
+      <div class="metafora-texto">
+        <h2>Imagina que te sale una humedad en el comedor.</h2>
+        <p>En lugar de buscar de dónde viene, tapas la mancha con una capa de pintura. Durante un tiempo, la pared vuelve a verse limpia y parece que el problema está solucionado.</p>
+        <p>Pero la filtración sigue ahí. Con el paso de las semanas, la humedad vuelve a atravesar la pintura y la mancha reaparece.</p>
+        <p>Con la alopecia areata ocurre algo parecido cuando solo actuamos sobre el lugar donde se cae el pelo. Las infiltraciones, cremas, fármacos u otros tratamientos locales pueden ayudar a controlar el brote, pero el cabello es únicamente el lugar donde se manifiesta el ataque inmunitario.</p>
+        <div class="frase-clave">
+          <strong>El folículo es la mancha.</strong><br>
+          <strong>El desequilibrio inmunitario es la filtración.</strong>
+        </div>
+        <p>Por eso nuestro abordaje no se limita a "pintar encima". Trabajamos sobre el terreno digestivo, nutricional e inmunitario que puede estar contribuyendo a mantener el problema.</p>
+        <p>Porque no basta con ocultar la humedad.</p>
+        <p class="cierre-metafora">Hay que investigar de dónde viene.</p>
+      </div>
+      <div class="metafora-ilustracion">
+        <div class="ilustracion-pared">
+          <div class="pared">
+            <div class="mancha"></div>
+            <div class="mancha-chica"></div>
+            <div class="grieta"></div>
+            <div class="pintura"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 8 · EVIDENCIA CIENTÍFICA (MEJORADO)
+  ============================================================ -->
+  <section class="evidencia-section" id="ciencia">
+    <div class="evidencia-container">
+      <h2 class="evidencia-titulo">
+        Esto no es un tratamiento alternativo. Es <span class="resaltar">ciencia</span> que la práctica clínica habitual tardará en incorporar.
+      </h2>
+      <p class="evidencia-intro">
+        La investigación sobre el eje intestino-pelo avanza más rápido que la consulta convencional. Nosotros trabajamos con ese conocimiento.
+      </p>
+      <div class="evidencia-grid">
+        <div class="evidencia-card" onclick="openModal('estudio1')">
+          <span class="evidencia-badge">2021</span>
+          <p>Niños con alopecia areata tenían una microbiota significativamente distinta a la de sus hermanos sanos.</p>
+          <div class="evidencia-link">Ver estudio</div>
+        </div>
+        <div class="evidencia-card" onclick="openModal('estudio2')">
+          <span class="evidencia-badge">2023</span>
+          <p>Suplementación específica durante 24 semanas mejoró clínicamente la alopecia areata.</p>
+          <div class="evidencia-link">Ver estudio</div>
+        </div>
+        <div class="evidencia-card" onclick="openModal('estudio3')">
+          <span class="evidencia-badge">Caso clave</span>
+          <p>Recuperación total del cabello tras trasplante de microbiota fecal en casos universales.</p>
+          <div class="evidencia-link">Ver estudio</div>
+        </div>
+        <div class="evidencia-card" onclick="openModal('estudio4')">
+          <span class="evidencia-badge">2024</span>
+          <p>Evidencia genética que apoya la relación entre disbiosis y alopecia areata.</p>
+          <div class="evidencia-link">Ver estudio</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">×</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+  BLOQUE 9 · EL MÉTODO
+  ============================================================ -->
+  <section class="metodo-section" id="metodo">
+    <div class="metodo-container">
+      <h2 class="metodo-titulo">
+        Método de <span class="resaltar">Restauración Intestinal e Inmunológica</span>
+      </h2>
+      <p class="metodo-intro">
+        Un abordaje integral diseñado para actuar sobre las causas internas que alimentan la alopecia areata: inflamación, disbiosis, permeabilidad intestinal, alteración inmune, estrés fisiológico y desequilibrios del organismo.
+      </p>
+      <div class="metodo-frase">
+        No trabajamos solo sobre el pelo.<br>
+        <strong>Trabajamos sobre el terreno interno</strong> que necesita regularse para que el folículo vuelva a tener las condiciones adecuadas para crecer.
+      </div>
+      <div class="valoracion-header">
+        <h3>Todo empieza con una valoración personalizada</h3>
+        <p>No hay dos casos de alopecia areata iguales. Por eso, antes de pautar nada, estudiamos tu caso en profundidad para entender qué puede estar detrás de tu caída: tu historial médico, tu sintomatología completa, tu digestión, tu alimentación, tus hábitos, tu descanso, tu estrés y el estado general de tu organismo.</p>
+        <p>A partir de ahí, diseñamos un plan individualizado para ti.</p>
+      </div>
+      <div class="pasos-grid">
+        <div class="paso-card">
+          <div class="paso-numero">01</div>
+          <h4>Formulario clínico completo</h4>
+          <p>Realizamos un estudio personalizado a través de una anamnesis de más de 150 preguntas para analizar tu historial de salud, síntomas digestivos, inflamación, sospecha de disbiosis, permeabilidad intestinal, SIBO, parásitos, virus latentes, medicación, alimentación, microbiota, descanso, estrés y estilo de vida. El objetivo es entender tu caso desde la raíz, no aplicar un protocolo genérico.</p>
+        </div>
+        <div class="paso-card">
+          <div class="paso-numero">02</div>
+          <h4>Fotografías guiadas</h4>
+          <p>Te pedimos imágenes específicas de piel, cuero cabelludo y zonas afectadas para valorar tu punto de partida con precisión y poder comparar la evolución durante el proceso.</p>
+        </div>
+        <div class="paso-card">
+          <div class="paso-numero">03</div>
+          <h4>Plan de Tratamiento a medida</h4>
+          <p>Con toda la información reunida, estudiamos tu caso de forma individual y diseñamos un plan individualizado para ti. Tu tratamiento se construye en torno a 4 pilares que trabajan a la vez y se potencian entre sí.</p>
+        </div>
+      </div>
+      <div class="pilares-header">
+        <h3>Los 4 pilares del método</h3>
+      </div>
+      <div class="pilares-grid">
+        <div class="pilar-card">
+          <span class="pilar-badge">Pilar 1</span>
+          <h4>Suplementación específica</h4>
+          <p>Utilizamos suplementación nutricional y de precisión según tu caso: prebióticos y probióticos de cepas específicas para la alopecia areata, antioxidantes, minerales y nutrientes clave orientados a mejorar el terreno intestinal, reducir inflamación y apoyar la regulación inmune. Nada se pauta al azar. Todo depende de tu valoración inicial y de cómo evolucione tu organismo.</p>
+        </div>
+        <div class="pilar-card">
+          <span class="pilar-badge">Pilar 2</span>
+          <h4>Alimentación por fases</h4>
+          <p>Diseñamos una estrategia nutricional personalizada para reducir carga inflamatoria, mejorar la digestión, regenerar la microbiota y favorecer un entorno interno más estable. No se trata solo de "quitar alimentos". Se trata de identificar los alimentos que pueden estar activando o enfermando tu sistema inmune sin tu saberlo y añadir alimentos que nos ayuden a mejorar el ecosistema intestinal.</p>
+        </div>
+        <div class="pilar-card">
+          <span class="pilar-badge">Pilar 3</span>
+          <h4>Hábitos y entrenamiento</h4>
+          <p>Integramos hábitos sencillos pero estratégicos: rutina de ejercicio de entrenamiento de fuerza, pautas mínimas de movimiento diario, higiene del descanso, herramientas de gestión del estrés y mini-hábitos que ayudan a regular el sistema nervioso y mejorar la respuesta del organismo. No buscamos complicarte la vida, todo estará adaptado a tu nivel, pero sí que entiendas que tu recuperación no depende solo de lo que comes o suplementas, sino también del entorno en el que vive tu cuerpo cada día.</p>
+        </div>
+        <div class="pilar-card">
+          <span class="pilar-badge">Pilar 4</span>
+          <h4>Seguimiento 1:1 durante los 6 meses</h4>
+          <p>Durante los 6 meses de programa, tienes acompañamiento cercano vía WhatsApp y revisiones por video cada 15 días para ajustar el plan según tu evolución. No te damos una pauta y desaparecemos. Te acompañamos durante todo el proceso de la mano. Habrá un especialista acompañándote paso a paso, valorando, revisando tus avances, resolviendo tus dudas y adaptando la suplementación, la alimentación y los hábitos según cómo responda tu cuerpo.</p>
+        </div>
+      </div>
+      <div class="metodo-cierre">
+        <h3>Un método integral, no un protocolo genérico</h3>
+        <p>Cada pilar potencia al resto. La suplementación funciona mejor cuando la alimentación acompaña. La alimentación funciona mejor cuando el descanso, el estrés y el movimiento están regulados. Y todo el proceso funciona mejor cuando hay seguimiento real y ajustes constantes. Por eso el método no se basa en soluciones aisladas, sino en restaurar el equilibrio intestinal, inmunológico y metabólico que tu cuerpo necesita para crear mejores condiciones de recuperación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 10 · SOBRE BRUNO
+  ============================================================ -->
+  <section class="sobre-section" id="sobre-bruno">
+    <div class="sobre-container">
+      <div class="sobre-texto">
+        <div class="badge">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Mi historia
+        </div>
+        <h2>
+          No soy un médico que estudió sobre tu problema. Soy alguien que lo <span class="sobre-resaltar">vivió</span>, se obsesionó, se especializó y <span class="sobre-resaltar">sanó</span> la enfermedad.
+        </h2>
+        <p>Tuve alopecia areata extensa durante más de 2 años. Probé de todo y gasté más de 10.000€ en más de 7 centros y clínicas distintas, sin resultados reales.</p>
+        <p class="sobre-destacado">Me hundí.</p>
+        <p>Hasta que dejé de mirar el pelo y empecé a mirar el intestino. Me formé a fondo en autoinmunidad, intestino y microbiota, hasta llegar con uno de los dermatólogos más reconocidos a nivel mundial en la medicina integrativa y funcional.</p>
+        <div class="sobre-transparencia">
+          <h4>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            Transparencia
+          </h4>
+          <p><strong>No soy médico.</strong> Somos un equipo de <strong>nutricionistas especializados</strong> en autoinmunidad y salud intestinal trabajando de forma multidisciplinar.</p>
+          <p style="margin-top:0.8rem;">Justo por eso logramos observar tu caso desde un ángulo que la dermatología no cubre.</p>
+        </div>
+      </div>
+      <div class="sobre-imagenes">
+        <div class="foto-principal">
+          <span>[🔲 Foto de Bruno]</span>
+        </div>
+        <div class="foto-antes-despues">
+          <div class="foto-mini"><span>Antes</span></div>
+          <div class="foto-mini"><span>Después</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 11 · CASOS
+  ============================================================ -->
+  <section class="casos-section" id="casos">
+    <div class="casos-container">
+      <h2 class="casos-titulo">Personas que estaban donde tú estás.</h2>
+      <p class="casos-disclaimer">
+        Los resultados varían según cada persona. Estos son casos reales de personas acompañadas con el método:
+      </p>
+      <div class="casos-grid">
+        <article class="caso-card">
+          <div class="caso-info">
+            <span class="caso-badge">Caso real</span>
+            <h3>El caso de Joan</h3>
+            <p>De 23 años, con el 70% del cuero cabelludo afectado. Llevaba años tomando medicación oral (inhibidores de la JAK) sin resultados.</p>
+          </div>
+          <div class="caso-imagenes">
+            <img src="./joangrande.png" alt="Caso Joan - Antes" style="width:100%; height:100%; object-fit:cover;">
+            <img src="./joanchico.png" alt="Caso Joan - Antes" style="width:50%; height:50%; object-fit:cover;">
+          </div>
+        </article>
+        <article class="caso-card">
+          <div class="caso-info">
+            <span class="caso-badge">Caso real</span>
+            <h3>El caso de Begoña</h3>
+            <p>De 51 años, tratada con minoxidil e inyecciones de corticoides durante meses en distintas clínicas capilares, sin éxito.</p>
+          </div>
+          <div class="caso-imagenes">
+            <img src="./begoniachico.png" alt="Caso Joan - Antes" style="width:50%; height:50%; object-fit:cover;">
+            <img src="./begoniagrande.png" alt="Caso Joan - Antes" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+        </article>
+        <article class="caso-card">
+          <div class="caso-info">
+            <span class="caso-badge">Caso real</span>
+            <h3>El caso de Yenis</h3>
+            <p>De 42 años. Tratada durante años con medicación para el cabello sin resultados visibles. En pocas semanas pudimos ver un cambio radical en su aspecto.</p>
+          </div>
+          <div class="caso-imagenes">
+            <img src="./yenis.png" alt="Caso Joan - Antes" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+        </article>
+        <article class="caso-card">
+          <div class="caso-info">
+            <span class="caso-badge">Caso real</span>
+            <h3>El caso de Guillermo</h3>
+            <p>De 23 años.</p>
+          </div>
+          <div class="caso-imagenes">
+            <img src="guillermo.png" alt="Caso Joan - Antes" style="width:100%; height:100%; object-fit:cover;">
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 14 · VALORACIÓN INICIAL + TESTIMONIOS
+  ============================================================ -->
+  <section class="valoracion-section" id="valoracion">
+    <div class="valoracion-container">
+      <h2 class="valoracion-titulo">Tu Valoración Inicial: claridad sobre tu caso, gratis y sin compromiso.</h2>
+      <p class="valoracion-descripcion">
+        Es una videollamada en la que analizamos tu situación concreta y te decimos con honestidad si el método encaja contigo.
+      </p>
+      <div class="capturas-laura">
+        <div class="captura-card"><span>[Captura 1]</span></div>
+        <div class="captura-card"><span>[Captura 2]</span></div>
+        <div class="captura-card"><span>[Captura 3]</span></div>
+        <div class="captura-card"><span>[Captura 4]</span></div>
+      </div>
+      <div class="valoracion-detalle">
+        <div class="valoracion-box es">
+          <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> Lo que es</h4>
+          <p>Una evaluación real de tu caso. Sales con claridad, decidas lo que decidas.</p>
+        </div>
+        <div class="valoracion-box no-es">
+          <h4><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Lo que no es</h4>
+          <p>Una llamada para presionarte. Si tu caso no encaja, te lo diremos.</p>
+        </div>
+      </div>
+      <div class="btn-centrado">
+        <a href="#valoracion" class="btn-primario">Pide tu Valoración Inicial gratuita</a>
+      </div>
+      <div class="testimonios-header">
+        <h3>¿Qué dicen nuestros clientes?</h3>
+      </div>
+      <div class="testimonios-grid">
+        <img src="./tes1.png" alt="Testimonio 1" style="width:20%; height:20%; object-fit:cover;">
+        <img src="./tes2.png" alt="Testimonio 2" style="width:20%; height:20%; object-fit:cover;">
+        <img src="./tes3.png" alt="Testimonio 3" style="width:20%; height:20%; object-fit:cover;">
+        <img src="./tes4.png" alt="Testimonio 4" style="width:20%; height:20%; object-fit:cover;">
+        <img src="./tes5.png" alt="Testimonio 5" style="width:20%; height:20%; object-fit:cover;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 15 · POR QUÉ PUEDES CONFIAR
+  ============================================================ -->
+  <section class="confianza-section" id="confianza">
+    <div class="confianza-container">
+      <h2 class="confianza-titulo">¿Por qué puedes confiar en nosotros?</h2>
+      <div class="confianza-grid">
+        <div class="confianza-card">
+          <div class="confianza-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h4>Contrato claro y garantía de todo el servicio</h4>
+          <p>Tienes por escrito cada compromiso antes de empezar. Sin letra pequeña ni sorpresas.</p>
+        </div>
+        <div class="confianza-card">
+          <div class="confianza-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <h4>Pago seguro con posibilidad de fraccionar</h4>
+          <p>Plataforma de pago encriptada y opción de dividir la inversión en cuotas cómodas.</p>
+        </div>
+        <div class="confianza-card">
+          <div class="confianza-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h4>Acompañamiento garantizado durante todo el proceso</h4>
+          <p>Seguimiento 1:1 por WhatsApp y videollamadas cada 15 días. No te soltamos de la mano.</p>
+        </div>
+        <!-- Se eliminó la tarjeta "Presencia y casos verificables" -->
+      </div>
+
+      <h3 class="confianza-subtitulo">¿Por qué nuestro tratamiento funciona tan bien?</h3>
+      <div class="beneficios-grid">
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h4>Es online</h4>
+          <p>No tienes que desplazarte a un sitio para realizarlo. Al deshacernos de una clínica física, pudimos realizar una gran inversión en conocimiento, formaciones, eventos y conferencias por todo el mundo que nos permiten estar a la vanguardia de los mejores tratamientos del sector y las últimas evidencias sobre alopecia areata.</p>
+        </div>
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h4>Se adapta 100% a tu contexto</h4>
+          <p>No es un método generalizado. Cada plan nace de tu valoración individual, tu historial real y tus circunstancias concretas.</p>
+        </div>
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+          <h4>Sin farmacología</h4>
+          <p>No utilizamos fármacos. Trabajamos con nutrición, suplementación, hábitos y acompañamiento profesional.</p>
+        </div>
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h4>Alcance internacional</h4>
+          <p>Podemos ayudarte desde cualquier parte del mundo. Hemos acompañado a personas en España, EE.UU., México, Chile, Colombia, Portugal, Italia, Francia y Argentina.</p>
+        </div>
+        <div class="beneficio-item">
+          <div class="beneficio-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+          <h4>Disponible todo el año</h4>
+          <p>Puedes empezarlo en cualquier momento del año. Sin listas de espera ni fechas cerradas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 16 · FAQ
+  ============================================================ -->
+  <section class="faq-section" id="faq">
+    <div class="faq-container">
+      <h2 class="faq-titulo">Preguntas frecuentes</h2>
+      <details class="faq-item">
+        <summary class="faq-question">
+          ¿Cuánto cuesta el programa completo?
+          <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <div class="faq-answer"><p>El programa se adapta a cada caso, por eso el precio lo vemos en la Valoración Inicial, cuando ya sabemos qué necesitas. La valoración es gratuita.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">
+          ¿Cuánto tarda en verse?
+          <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <div class="faq-answer"><p>Muchas personas notan los primeros signos en las primeras 4-6 semanas, pero varía según cada caso. En este proceso, el peso de la biología, la genética y otros factores inciden directamente en el tiempo de recuperación.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">
+          ¿Es una cura definitiva?
+          <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <div class="faq-answer"><p>Cuando hablamos de una enfermedad autoinmune nadie honesto puede prometer una cura garantizada.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">
+          ¿Bruno es médico?
+          <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <div class="faq-answer"><p>No. Es nutricionista especializado y trabaja con equipo multidisciplinar. El enfoque es complementario al seguimiento médico, no lo sustituye.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">
+          ¿Funciona si mi caso es grave?
+          <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <div class="faq-answer"><p>Hemos acompañado casos extensos e incluso universales [🔲 RELLENAR: matizar según realidad]. La gravedad no decide: decide ir o no a la raíz.</p></div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-question">
+          ¿Todo a distancia?
+          <svg class="faq-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </summary>
+        <div class="faq-answer"><p>Sí, y funciona igual: el método no depende de presencia física. Todo se gestiona online con la misma cercanía y eficacia.</p></div>
+      </details>
+      <p style="text-align:center; margin-top:2rem; color:var(--azul-atenuado); font-size:0.95rem;">
+        * Cierra de frente las objeciones de Precio, Tiempo, Eficacia, Confianza y Proceso.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 17 · CTA FINAL
+  ============================================================ -->
+  <section class="cta-final-section" id="cta-final">
+    <div class="cta-final-container">
+      <h2 class="cta-final-titulo">Llevas demasiado tiempo apagando humo. Vamos a por el fuego.</h2>
+      <p class="cta-final-copy">
+        Si estás cansado de parches, de recaídas y de que nadie te explique el porqué, da el primer paso. La Valoración Inicial es gratuita y sin compromiso. Atendemos un número limitado de 15 casos al mes para poder acompañar bien a cada persona.
+      </p>
+      <a href="#valoracion" class="btn-primario">Pide tu Valoración Inicial gratuita</a>
+      <div class="cta-limite">Plazas limitadas este mes</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+  BLOQUE 18 · FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>[🔲 RELLENAR: email]</p>
+        <p>[🔲 RELLENAR: teléfono]</p>
+        <p>[🔲 RELLENAR: dirección fiscal]</p>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Política de Privacidad</a>
+        <a href="#">Política de Cookies</a>
+        <a href="#">Aviso Legal</a>
+        <a href="#">Términos y Condiciones</a>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <a href="#">[🔲 RELLENAR: Instagram]</a>
+        <a href="#">[🔲 RELLENAR: YouTube]</a>
+        <a href="#">[🔲 RELLENAR: TikTok]</a>
+      </div>
+    </div>
+    <div class="footer-aviso">
+      <p><strong>Aviso:</strong> La información de esta web tiene fines divulgativos y no sustituye el diagnóstico ni el tratamiento médico. El método es un enfoque nutricional e integrativo complementario, no un tratamiento farmacológico ni médico. Los resultados varían según cada persona y no están garantizados.</p>
+      <p style="margin-top:1rem;">© [🔲 RELLENAR: año] Bruno · Medicina Capilar Inmunointestinal. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+  SCRIPTS (unificados y optimizados)
+  ============================================================ -->
+  <script>
+    // Modal de evidencia
+    function openModal(id) {
+      const data = {
+        estudio1: {
+          title: "2021 - Microbiota y alopecia areata",
+          text: "Niños con alopecia areata presentan una microbiota intestinal significativamente distinta a la de sus hermanos sanos.",
+          link: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8659389/"
+        },
+        estudio2: {
+          title: "2023 - Intervención clínica",
+          text: "Suplementación específica durante 24 semanas mostró mejoras clínicas en pacientes con alopecia areata.",
+          link: "https://www.mdpi.com/2079-9284/11/4/119"
+        },
+        estudio3: {
+          title: "Caso clínico relevante",
+          text: "Pacientes con alopecia areata universal recuperaron cabello tras trasplante de microbiota fecal.",
+          link: "https://pubmed.ncbi.nlm.nih.gov/28932754/"
+        },
+        estudio4: {
+          title: "2024 - Evidencia genética",
+          text: "Estudios poblacionales muestran relación entre disbiosis intestinal y alopecia areata.",
+          link: "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2024.1431646/full"
+        }
+      };
+      var item = data[id];
+      document.getElementById("modal-body").innerHTML =
+        '<h2>' + item.title + '</h2>' +
+        '<p>' + item.text + '</p>' +
+        '<a href="' + item.link + '" target="_blank">Ver estudio original</a>';
+      document.getElementById("modal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function(e) {
+      var modal = document.getElementById("modal");
+      if (e.target === modal) modal.style.display = "none";
+    };
+
+    // Header scroll y menú móvil
+    (function() {
+      var header = document.getElementById('header');
+      var hamburger = document.getElementById('hamburger');
+      var navLinks = document.getElementById('navLinks');
+
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 10) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+
+      hamburger.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+      });
+
+      var links = navLinks.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function() {
+          navLinks.classList.remove('active');
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
